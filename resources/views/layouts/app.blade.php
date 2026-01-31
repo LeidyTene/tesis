@@ -28,23 +28,41 @@
       </div>
     </div>
 
-    <div class="user-box">
-      <div class="user-info">
-        <span class="username">{{ Auth::user()->usuario }}</span>
-        <span class="user-role">
-          @if(Auth::user()->id_rol == 1)
-            Administrador
-          @elseif(Auth::user()->id_rol == 2)
-            Tecnico
-          @else
-            Observador
-          @endif
-        </span>
-      </div>
-      <div class="user-circle">
-        <i class="ri-user-3-fill"></i>
-      </div>
-    </div>
+    <div class="user-box dropdown">
+  <div class="user-info">
+    <span class="username">{{ Auth::user()->usuario }}</span>
+    <span class="user-role">
+      @if(Auth::user()->id_rol == 1)
+        Administrador
+      @elseif(Auth::user()->id_rol == 2)
+        Tecnico
+      @else
+        Observador
+      @endif
+    </span>
+  </div>
+
+  <!-- Botón circular -->
+  <div class="user-circle dropdown-toggle"
+       id="userDropdown"
+       data-bs-toggle="dropdown"
+       aria-expanded="false"
+       style="cursor: pointer;">
+    <i class="ri-user-3-fill"></i>
+  </div>
+
+  <!-- Menú desplegable -->
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+    <li>
+      <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit" class="dropdown-item text-danger">
+          <i class="ri-logout-box-r-line"></i> Salir
+        </button>
+      </form>
+    </li>
+  </ul>
+</div>
   </div>
 </header>
 
@@ -52,7 +70,7 @@
   @include('layouts.navbar')
 
   <!-- CONTENIDO -->
-  <main class="content p-4">
+  <main class="content">
     @yield('content')
   </main>
 </div>
@@ -131,6 +149,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
   }
+  
 });
 </script>
 

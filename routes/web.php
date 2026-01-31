@@ -9,10 +9,11 @@ use App\Http\Controllers\TramitesController;
 use App\Http\Controllers\ProcesosController;
 use App\Http\Controllers\ClientesController;
 use App\Http\Controllers\ReportesController;
+use App\Http\Controllers\DashboardController;
 
 // Rutas públicas
 Route::get('/', function () {
-    if (auth()->check()) {
+    if (\Illuminate\Support\Facades\Auth::check()) {
         return redirect()->route('home');
     }
     return redirect()->route('login');
@@ -29,6 +30,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/inicio', [HomeController::class, 'index'])->name('inicio');
     Route::get('/reporte', [HomeController::class, 'reporte'])->name('procesos.reporte');
+    
+    // Observador
+    Route::get('/observador', [HomeController::class, 'observador'])->name('observador');
+
+    // Dashboard
+    Route::get('/procesos/dashboard', [DashboardController::class, 'index'])->name('procesos.dashboard');
 
     // Búsqueda pública para todos los usuarios autenticados (incluye Observador)
     Route::get('/busqueda', [ProcesosController::class, 'busqueda'])->name('procesos.busqueda');

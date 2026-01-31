@@ -39,8 +39,15 @@ class AuthController extends Controller
         Auth::login($user);
 
         // Redirigir según el rol
-        // Redirigir administradores a la página principal (home)
-        // para que vean búsqueda, dashboard y acceso a gestión de usuarios
+        if ($user->id_rol == 3) {
+            // Observador
+            return redirect()->route('observador');
+        } elseif ($user->id_rol == 1) {
+            // Administrador
+            return redirect()->route('admin.index');
+        }
+        
+        // Otros roles (Técnico, etc.)
         return redirect()->route('home');
     }
 

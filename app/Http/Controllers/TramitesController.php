@@ -9,6 +9,7 @@ use App\Models\Cliente;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class TramitesController extends Controller
 {
@@ -140,9 +141,23 @@ class TramitesController extends Controller
                 }
             }
 
+            if (request()->expectsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Trámite guardado exitosamente: ' . $codigo,
+                    'tramite_id' => $codigo,
+                    'codigo' => $codigo
+                ]);
+            }
+
             return redirect()->route('home')->with('success', 'Trámite guardado exitosamente: ' . $codigo);
         } catch (\Exception $e) {
-            \Log::error('Error al guardar trámite: ' . $e->getMessage());
+            Log::error('Error al guardar trámite: ' . $e->getMessage());
+            
+            if (request()->expectsJson()) {
+                return response()->json(['success' => false, 'message' => 'Error al guardar el trámite: ' . $e->getMessage()], 422);
+            }
+            
             return back()->withInput()->withErrors(['error' => 'Error al guardar el trámite: ' . $e->getMessage()]);
         }
     }
@@ -151,7 +166,7 @@ class TramitesController extends Controller
     {
         try {
             // Log para debug
-            \Log::info("getRequisitos llamado con id: {$id}");
+            Log::info("getRequisitos llamado con id: {$id}");
             
             // Verificar si existe el trámite
             $tramite = DB::table('tramite')->where('id_tramite', $id)->first();
@@ -172,14 +187,14 @@ class TramitesController extends Controller
                 ->get()
                 ->toArray();
 
-            \Log::info("Requisitos encontrados: " . count($requisitos));
+            Log::info("Requisitos encontrados: " . count($requisitos));
 
             return response()->json([
                 'success' => true,
                 'requisitos' => $requisitos
             ], 200);
         } catch (\Exception $e) {
-            \Log::error('Error en getRequisitos: ' . $e->getMessage(), ['trace' => $e->getTraceAsString()]);
+            Log::error('Error en getRequisitos: ' . $e->getMessage(), ['trace' => $e->getTraceAsString()]);
             return response()->json([
                 'success' => false,
                 'message' => 'Error: ' . $e->getMessage()
@@ -267,7 +282,7 @@ class TramitesController extends Controller
                 'message' => 'Requisitos actualizados correctamente'
             ], 200);
         } catch (\Exception $e) {
-            \Log::error('Error en updateRequisitos: ' . $e->getMessage());
+            Log::error('Error en updateRequisitos: ' . $e->getMessage());
             return response()->json([
                 'success' => false,
                 'message' => 'Error: ' . $e->getMessage()
@@ -279,11 +294,32 @@ class TramitesController extends Controller
     {
         try {
             $tramite = Tramite::findOrFail($id);
+            
+            // Eliminar requisitos relacionados
+            DB::table('tramite_requisitos')->where('id_tramite', $id)->delete();
+            
+            // Eliminar el trámite
             $tramite->delete();
             
-            return redirect()->route('home')->with('success', 'Trámite eliminado exitosamente');
+            if (request()->expectsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Trámite eliminado correctamente'
+                ], 200);
+            }
+            
+            return redirect()->route('procesos.busqueda')->with('success', 'Trámite eliminado correctamente');
         } catch (\Exception $e) {
-            return back()->withErrors(['error' => 'Error al eliminar el trámite: ' . $e->getMessage()]);
+            Log::error('Error al eliminar trámite: ' . $e->getMessage());
+            
+            if (request()->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error al eliminar el trámite: ' . $e->getMessage()
+                ], 500);
+            }
+            
+            return back()->withErrors(['error' => 'Error al eliminar el trámite']);
         }
     }
 }

@@ -26,6 +26,8 @@ body {
   margin: 0;
   font-family: "Segoe UI", sans-serif;
   background: var(--bg);
+  overflow-x: hidden;
+  padding-top: 70px;
 }
 
 /* =========================================
@@ -349,6 +351,62 @@ body {
 .user-circle:hover {
   transform: scale(1.1);
   box-shadow: 0 4px 15px rgba(10, 92, 66, 0.3);
+  cursor: pointer;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  min-width: 180px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: none;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.user-dropdown.show {
+  display: block;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.user-dropdown-item:hover {
+  background: #f3f4f6;
+  color: #dc2626;
+}
+
+.user-dropdown-item i {
+  font-size: 18px;
 }
 
 /* =========================================
@@ -606,13 +664,14 @@ body {
 /* ===== MAIN CONTENT ===== */
 .content {
   margin-left: 280px;
-  margin-top: 70px;
+  margin-top: 0;
   width: calc(100% - 280px);
-  min-height: calc(100vh - 70px);
   background: #f6f8fb;
-  padding: 25px;
+  padding: 0;
   box-sizing: border-box;
   transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .sidebar.collapsed ~ .content,
@@ -644,22 +703,26 @@ body.admin-page .admin-container {
    CARDS
 ========================================= */
 .grid {
-  display: flex;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  max-width: 100%;
+  width: 100%;
 }
 
 .quick-card {
   background: white;
-  padding: 24px;
+  padding: 20px 15px;
   border-radius: var(--radius);
   box-shadow: 0 2px 10px rgba(0,0,0,.05);
   text-align: center;
   transition: all 0.3s ease;
   text-decoration: none;
   color: inherit;
-  flex: 1;
-  min-width: 200px;
   border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .quick-card:hover {
@@ -671,9 +734,9 @@ body.admin-page .admin-container {
 
 .quick-card h3 {
   color: #1f2937;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  margin: 12px 0 6px 0;
+  margin: 10px 0 5px 0;
 }
 
 .quick-card p {
@@ -683,15 +746,15 @@ body.admin-page .admin-container {
 }
 
 .quick-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 28px;
+  font-size: 24px;
   color: white;
-  margin: 0 auto 12px;
+  margin: 0 auto 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 
@@ -708,6 +771,10 @@ body.admin-page .admin-container {
 
 .table-responsive {
   overflow-x: auto;
+  overflow-y: auto;
+  max-height: 500px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
 }
 
 .reports-table {
@@ -717,6 +784,9 @@ body.admin-page .admin-container {
 
 .reports-table thead {
   background: #f9fafb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .reports-table th {
@@ -728,6 +798,7 @@ body.admin-page .admin-container {
   border-bottom: 2px solid #e5e7eb;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  background: #f9fafb;
 }
 
 .reports-table td {
@@ -884,8 +955,9 @@ body.admin-page .footer {
    HOME PAGE
 ========================================= */
 .home-container {
-  max-width: 1400px;
-  margin: 0 auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .home-header {
@@ -894,17 +966,17 @@ body.admin-page .footer {
   align-items: flex-start;
   margin-bottom: 30px;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 15px;
 }
 
 .home-title-section {
   flex: 1;
-  min-width: 300px;
+  min-width: 250px;
 }
 
 .page-title {
   color: #1f2937;
-  font-size: 32px;
+  font-size: 28px;
   font-weight: bold;
   margin-bottom: 8px;
   margin-top: 0;
@@ -970,6 +1042,7 @@ body.admin-page .footer {
 /* Sección de acciones rápidas */
 .quick-actions-section {
   margin-bottom: 30px;
+  width: 100%;
 }
 
 .section-heading {
@@ -1540,4 +1613,56 @@ body.admin-page .footer {
   outline: none;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(10, 58, 102, 0.1);
+}
+
+/* =========================================
+   NOTIFICACIONES PERSONALIZADAS
+========================================= */
+.custom-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 16px 24px;
+  background: #10b981;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 9999;
+  animation: slideIn 0.3s ease;
+  max-width: 400px;
+  font-weight: 500;
+}
+
+.custom-toast.success {
+  background: #10b981;
+}
+
+.custom-toast.error {
+  background: #1319b5;
+}
+
+.custom-toast i {
+  margin-right: 10px;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
 }

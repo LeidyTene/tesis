@@ -1,4 +1,5 @@
 <!-- SIDEBAR -->
+ @unless(Auth::user() && Auth::user()->id_rol == 3)
 <nav class="sidebar shadow-sm" id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-header-content">
@@ -20,7 +21,7 @@
         <span>Inicio</span>
       </a>
     </li>
-
+@endunless
     <!-- Submenú Procesos (solo para Técnico y Admin) -->
     @unless(Auth::user() && Auth::user()->id_rol == 3)
     <li class="nav-item">
@@ -83,6 +84,7 @@
     @endunless
 
     <!-- Búsqueda de Proceso (para todos) -->
+     @unless(Auth::user() && Auth::user()->id_rol == 3)
     <li class="nav-item">
       <a class="nav-link" href="{{ route('procesos.busqueda') }}">
         <div class="nav-icon-wrapper">
@@ -91,16 +93,32 @@
         <span>Búsqueda de Proceso</span>
       </a>
     </li>
+    @endunless
 
-    <!-- Dashboard (para todos) -->
+    <!-- Dashboard (para Admi) -->
+     @if(Auth::user() && Auth::user()->id_rol == 1)
     <li class="nav-item mt-3">
-      <a class="nav-link" href="{{ route('procesos.reporte') }}">
+      <a class="nav-link" href="{{ route('procesos.dashboard') }}">
         <div class="nav-icon-wrapper">
           <i class="ri-dashboard-3-fill"></i>
         </div>
         <span>Dashboard</span>
       </a>
     </li>
+    @endif
+
+
+    <!-- Dashboard (para Admi) -->
+     @if(Auth::user() && Auth::user()->id_rol == 1)
+    <li class="nav-item mt-3">
+      <a class="nav-link" href="{{ route('procesos.reporte') }}">
+        <div class="nav-icon-wrapper">
+          <i class="bi bi-file-earmark-text me-2"></i>
+        </div>
+        <span>Reporte</span>
+      </a>
+    </li>
+    @endif
 
     <!-- Gestión de Usuarios (solo para Admin) -->
     @if(Auth::user() && Auth::user()->id_rol == 1)
@@ -113,19 +131,6 @@
       </a>
     </li>
     @endif
-
-    <!-- Salida -->
-    <li class="nav-item mt-3">
-      <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-        @csrf
-        <button type="submit" class="nav-link nav-link-logout" style="border: none; background: none; width: 100%; text-align: left; padding: 0;">
-          <div class="nav-icon-wrapper logout-icon">
-            <i class="ri-logout-box-r-line"></i>
-          </div>
-          <span>Salir</span>
-        </button>
-      </form>
-    </li>
 
   </ul>
 </nav>

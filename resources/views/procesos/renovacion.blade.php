@@ -1,26 +1,318 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="form-container">
-    <div class="form-header">
-        <h2 class="form-title">
-            <i class="bi bi-arrow-clockwise me-2"></i>
-            Renovación de Autorización
-        </h2>
-        <p class="form-subtitle">Complete los requisitos para solicitar una renovación</p>
+<style>
+    :root {
+      --primary: #0A3A66;
+      --accent: #1fb37a;
+      --primary-dark: #0A5C42;
+      --primary-light: #0aa770;
+      --bg: #f4f7fa;
+      --bg-light: #e9f5f8;
+      --card: #ffffff;
+      --radius: 12px;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    body {
+        background-color: #f8fafb;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, rgba(31, 179, 122, 0.08) 0%, rgba(10, 58, 102, 0.05) 100%);
+        border-left: 5px solid var(--accent);
+        padding: 30px;
+        margin-bottom: 30px;
+        border-radius: 0;
+    }
+
+    .page-header-title {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+
+    .page-header-title i {
+        font-size: 2.5rem;
+        color: var(--accent);
+    }
+
+    .page-header-title h1 {
+        margin: 0;
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 2rem;
+    }
+
+    .page-header-subtitle {
+        color: var(--text-muted);
+        font-size: 1rem;
+        margin: 0;
+        padding-left: 65px;
+    }
+
+    .form-card-modern {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(10, 58, 102, 0.08);
+        padding: 30px;
+        margin-bottom: 25px;
+    }
+
+    .form-section {
+        margin-bottom: 30px;
+    }
+
+    .form-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 0 0 20px 0;
+        padding-bottom: 15px;
+        border-bottom: 2px solid rgba(31, 179, 122, 0.2);
+    }
+
+    .section-title i {
+        color: var(--accent);
+        font-size: 1.3rem;
+    }
+
+    .alert-error {
+        background-color: #fee;
+        border: 1px solid #fcc;
+        border-radius: 6px;
+        padding: 15px;
+        margin-bottom: 20px;
+        color: #c33;
+    }
+
+    .alert-error ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+    .alert-error li {
+        margin-bottom: 5px;
+    }
+
+    .checkbox-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        cursor: pointer;
+        padding: 12px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        background-color: #fafbfc;
+        border: 1px solid transparent;
+    }
+
+    .checkbox-label:hover {
+        background-color: rgba(31, 179, 122, 0.05);
+        border-color: rgba(31, 179, 122, 0.2);
+    }
+
+    .checkbox-label input[type="checkbox"] {
+        margin-top: 3px;
+        accent-color: var(--accent);
+        cursor: pointer;
+    }
+
+    .checkbox-label span {
+        font-size: 0.95rem;
+        color: var(--text-dark);
+        line-height: 1.4;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 12px 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        background-color: #fafbfc;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        background-color: white;
+        box-shadow: 0 0 0 3px rgba(31, 179, 122, 0.1);
+    }
+
+    .form-group input:read-only {
+        background-color: #f0f0f0;
+        color: var(--text-muted);
+        cursor: not-allowed;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .char-counter {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 6px;
+        text-align: right;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #f0f0f0;
+    }
+
+    .btn-action {
+        padding: 11px 24px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .btn-clear {
+        background-color: #e9ecef;
+        color: var(--text-dark);
+    }
+
+    .btn-clear:hover {
+        background-color: #dee2e6;
+        transform: translateY(-1px);
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #1fb37a 0%, #0aa770 100%);
+        color: white;
+    }
+
+    .btn-submit:hover {
+        background: linear-gradient(135deg, #0aa770 0%, #0A5C42 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(31, 179, 122, 0.3);
+    }
+
+    .btn-new {
+        background: linear-gradient(135deg, #0A3A66 0%, #0a5c9a 100%);
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+        margin-bottom: 0;
+    }
+
+    .btn-new:hover {
+        background: linear-gradient(135deg, #0a5c9a 0%, #0A3A66 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(10, 58, 102, 0.3);
+    }
+
+    .input-group-inline {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+    }
+
+    .input-group-inline input {
+        flex: 1;
+    }
+
+    /* Modal styling */
+    .modal-header {
+        background: linear-gradient(135deg, rgba(31, 179, 122, 0.05) 0%, rgba(10, 58, 102, 0.05) 100%);
+        border-bottom: 2px solid rgba(31, 179, 122, 0.2);
+        padding: 20px;
+    }
+
+    .modal-title {
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    .modal-body {
+        padding: 25px;
+    }
+
+    .modal-footer {
+        padding: 20px;
+        background-color: #f8fafb;
+    }
+</style>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <div class="page-header-title">
+        <i class="ri-refresh-line"></i>
+        <h1>Renovación de Autorización</h1>
     </div>
+    <p class="page-header-subtitle"><i class="ri-information-line"></i> Complete los requisitos para solicitar una renovación</p>
+</div>
 
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+@if ($errors->any())
+    <div class="alert-error">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
-    <form method="POST" action="{{ route('tramites.store') }}" class="form-card-new">
+<!-- FORM CARD -->
+<div class="form-card-modern">
         @csrf
         <input type="hidden" name="tipo" value="Renovación">
         
@@ -63,9 +355,9 @@
                     <label>Nombre del Solicitante *</label>
                     <div style="display: flex; gap: 10px; align-items: flex-end;">
                         <input type="text" id="responsable" name="responsable" required style="flex: 1;" />
-                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#clienteModal" style="white-space: nowrap; margin-bottom: 0;">
-                            <i class="bi bi-plus-circle me-2"></i>Nuevo
-                        </button>
+                        <button type="button" class="btn-new" data-bs-toggle="modal" data-bs-target="#clienteModal" style="align-self: flex-end;">
+                        <i class="ri-add-circle-line"></i> Nuevo Cliente
+                    </button>
                     </div>
                 </div>
             </div>
@@ -115,11 +407,11 @@
 
         <!-- Botones de Acción -->
         <div class="form-actions">
-            <button type="button" class="btn btn-secondary" onclick="if(confirm('¿Desea limpiar el formulario?')) { this.form.reset(); document.getElementById('char-count').textContent = '0'; }">
-                <i class="bi bi-x-circle me-2"></i>Limpiar
+            <button type="button" class="btn-action btn-clear" onclick="if(confirm('¿Desea limpiar el formulario?')) { this.form.reset(); document.getElementById('char-count').textContent = '0'; }">
+                <i class="ri-refresh-line"></i> Limpiar
             </button>
-            <button type="submit" class="btn btn-success">
-                <i class="bi bi-save me-2"></i>Guardar Renovación
+            <button type="submit" class="btn-action btn-submit">
+                <i class="ri-save-line"></i> Guardar Renovación
             </button>
         </div>
     </form>
@@ -129,9 +421,9 @@
 <div class="modal fade" id="clienteModal" tabindex="-1" aria-labelledby="clienteModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header bg-light border-bottom">
+            <div class="modal-header">
                 <h5 class="modal-title" id="clienteModalLabel">
-                    <i class="bi bi-person-plus me-2 text-primary"></i>Registrar Nuevo Cliente
+                    <i class="ri-user-add-line me-2"></i>Registrar Nuevo Cliente
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -159,12 +451,12 @@
                         <textarea class="form-control" id="direccion" name="direccion" rows="2"></textarea>
                     </div>
                 </div>
-                <div class="modal-footer border-top">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        <i class="bi bi-x-circle me-2"></i>Cancelar
+                <div class="modal-footer">
+                    <button type="button" class="btn-action btn-clear" data-bs-dismiss="modal">
+                        <i class="ri-close-line"></i> Cancelar
                     </button>
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-check-circle me-2"></i>Registrar
+                    <button type="submit" class="btn-action btn-submit">
+                        <i class="ri-check-line"></i> Registrar
                     </button>
                 </div>
             </form>
