@@ -555,7 +555,7 @@
     }
 </style>
 
-</style>
+
 
 <!-- PAGE HEADER -->
 <div class="page-header">
@@ -583,7 +583,7 @@
         <small style="color: var(--text-muted);">Completados exitosamente</small>
     </div>
     <div class="stat-box">
-        <div class="stat-label" style="color: #ff9800;">En Proceso</div>
+        <div class="stat-label" style="color: #ff9800;">En Revision</div>
         <div class="stat-number" style="color: #ff9800;">
             {{ ($tramites ?? collect())->filter(fn($t) => in_array(strtolower($t->estado_nombre ?? ''), ['en proceso', 'en revisión']))->count() }}
         </div>
@@ -679,7 +679,7 @@
                                     <td><span class="badge-estado {{ $badge_class }}">{{ ucfirst($estado_text) }}</span></td>
                                     <td>
                                         <a href="#" onclick="abrirRequisitos({{ $tramite->id_tramite }}); return false;" class="btn btn-sm" title="Ver requisitos" style="border-radius: 6px; padding: 6px 10px; border: none; background: rgba(31, 179, 122, 0.1); color: var(--accent); font-weight: 600;">
-                                            <i class="ri-file-list-line"></i>
+                                            <i class="ri-file-list-line"></i> Requisitos
                                         </a>
                                     </td>
                                 </tr>

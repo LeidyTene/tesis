@@ -681,19 +681,19 @@
                                 <div class="action-buttons">
                                     <button type="button" class="btn-action-sm cargar-requisitos" data-bs-toggle="modal" data-bs-target="#requisitosModal" 
                                         data-id="{{ $r->id_tramite }}" data-tramite-id="{{ $tramite_id }}" title="Ver requisitos">
-                                        <i class="ri-checklist-line"></i> Req.
+                                        <i class="fas fa-file"></i>
                                     </button>
                                     <button type="button" class="btn-action-sm editar-requisitos" data-bs-toggle="modal" data-bs-target="#editarRequisitosModal"
                                         data-id="{{ $r->id_tramite }}" data-tramite-id="{{ $tramite_id }}" title="Editar requisitos">
-                                        <i class="ri-edit-line"></i> Ed.
+                                        <i class="fas fa-edit"></i>
                                     </button>
                                     <button type="button" class="btn-action-sm cambiar-estado" data-bs-toggle="modal" data-bs-target="#estadoModal"
                                         data-id="{{ $r->id_tramite }}" data-estado="{{ $estado_text }}" title="Cambiar estado">
-                                        <i class="ri-arrow-right-line"></i> Est.
+                                        <i class="fas fa-exchange-alt"></i>
                                     </button>
                                     <button type="button" class="btn-action-sm eliminar-tramite" style="border-color: #dc3545; color: #dc3545;"
                                         data-id="{{ $r->id_tramite }}" data-tramite-id="{{ $tramite_id }}" title="Eliminar">
-                                        <i class="ri-delete-bin-line"></i> Del.
+                                        <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
                             </td>

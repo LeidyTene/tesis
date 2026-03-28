@@ -8,65 +8,31 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <!-- Iconos -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- Nuestros estilos personalizados (van al final para sobrescribir) -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
 
-<!-- HEADER SUPERIOR -->
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="topbar-left">
-      <div class="topbar-logo-wrapper">
-        <img src="{{ asset('img/TU_LOGO.png') }}" class="topbar-logo" alt="MAATE">
-      </div>
-      <div class="topbar-brand">
-        <h2>MAATE</h2>
-        <p>Ministerio de Ambiente, Agua y Transición Ecológica</p>
-      </div>
+<!-- HEADER -->
+<header class="main-header">
+  <div class="header-content">
+    <div class="header-center">
+      <h1 class="maate-title">MAATE</h1>
+      <p class="maate-subtitle">Ministerio de Ambiente, Territorio y Agua</p>
     </div>
-
-    <div class="user-box dropdown">
-  <div class="user-info">
-    <span class="username">{{ Auth::user()->usuario }}</span>
-    <span class="user-role">
-      @if(Auth::user()->id_rol == 1)
-        Administrador
-      @elseif(Auth::user()->id_rol == 2)
-        Tecnico
-      @else
-        Observador
-      @endif
-    </span>
-  </div>
-
-  <!-- Botón circular -->
-  <div class="user-circle dropdown-toggle"
-       id="userDropdown"
-       data-bs-toggle="dropdown"
-       aria-expanded="false"
-       style="cursor: pointer;">
-    <i class="ri-user-3-fill"></i>
-  </div>
-
-  <!-- Menú desplegable -->
-  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-    <li>
-      <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button type="submit" class="dropdown-item text-danger">
-          <i class="ri-logout-box-r-line"></i> Salir
-        </button>
-      </form>
-    </li>
-  </ul>
-</div>
+    <div class="header-logo-right">
+      <!-- Logo institucional -->
+      <img src="{{ asset('img/TU_LOGO.png') }}" alt="Logo Institucional" class="institutional-logo">
+    </div>
   </div>
 </header>
 
 <div class="d-flex">
+  <!-- Overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
   @include('layouts.navbar')
 
   <!-- CONTENIDO -->
@@ -80,14 +46,16 @@
 </footer>
 
 <script>
-// Toggle del sidebar
+// Toggle del sidebar desde el header
 document.addEventListener('DOMContentLoaded', function() {
   const sidebarToggle = document.getElementById('sidebarToggle');
   const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
   const content = document.querySelector('.content');
   
   if (sidebarToggle && sidebar) {
     sidebarToggle.addEventListener('click', function() {
+      // Always toggle collapsed
       sidebar.classList.toggle('collapsed');
       document.body.classList.toggle('sidebar-collapsed');
       
@@ -99,11 +67,19 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     });
     
-    // Restaurar estado del sidebar
-    if (localStorage.getItem('sidebarCollapsed') === 'true') {
-      sidebar.classList.add('collapsed');
-      document.body.classList.add('sidebar-collapsed');
+    // Close sidebar when clicking overlay on mobile
+    if (overlay) {
+      overlay.addEventListener('click', function() {
+        sidebar.classList.remove('show');
+        overlay.classList.remove('show');
+      });
     }
+  }
+  
+  // Restaurar estado del sidebar
+  if (localStorage.getItem('sidebarCollapsed') === 'true') {
+    sidebar.classList.add('collapsed');
+    document.body.classList.add('sidebar-collapsed');
   }
   
   // Manejar la rotación del chevron cuando se expande/colapsa el submenú
@@ -150,8 +126,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-});
-</script>
+});</script>
 
 </body>
 </html>

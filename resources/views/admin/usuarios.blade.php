@@ -690,14 +690,14 @@
                                                                 data-user="{{ json_encode($user) }}"
                                                                 onclick="editUserClick(this)"
                                                                 title="Editar">
-                                                            <i class="ri-edit-line"></i>
+                                                            <i class="fa-solid fa-edit"></i>
                                                         </button>
 
                                                         <button type="button"
                                                                 class="btn-action btn-delete"
-                                                                onclick="deleteUser({{ $user->id_usuario }}, '{{ $user->usuario }}'); return false;"
+                                                                onclick="deleteUser({{ $user->id_usuario }}, @json($user->usuario))"
                                                                 title="Eliminar">
-                                                            <i class="ri-delete-bin-line"></i>
+                                                            <i class="fa-solid fa-trash"></i>
                                                         </button>
                                                     </div>
                                                 </td>

@@ -606,7 +606,7 @@
     <div class="stat-box">
         <div class="stat-label" style="color: #ff9800;">En Proceso</div>
         <div class="stat-number" style="color: #ff9800;">
-            {{ ($tramites ?? collect())->filter(fn($t) => in_array(strtolower($t->estado_nombre ?? ''), ['en proceso', 'en revisión']))->count() }}
+            {{ ($tramites ?? collect())->filter(fn($t) => strtolower($t->estado_nombre ?? '') === 'en proceso')->count() }}
         </div>
         <small style="color: var(--text-muted);">Being processed</small>
     </div>
@@ -697,7 +697,8 @@
                             <td><span class="badge-estado {{ $badge_class }}">{{ ucfirst($estado_text) }}</span></td>
                             <td>
                                 <button class="btn btn-sm" onclick="abrirRequisitos({{ $tramite->id_tramite }})" title="Ver requisitos" style="border-radius: 4px; background: var(--accent); color: white; border: none; padding: 6px 12px; min-height: 36px; cursor: pointer;">
-                                    <i class="ri-file-list-line"></i> Ver
+                                    <i class="fas fa-file"></i> Requisitos
+
                                 </button>
                             </td>
                         </tr>

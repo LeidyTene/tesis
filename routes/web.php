@@ -10,6 +10,7 @@ use App\Http\Controllers\ProcesosController;
 use App\Http\Controllers\ClientesController;
 use App\Http\Controllers\ReportesController;
 use App\Http\Controllers\DashboardController;
+use App\Models\Tramite;
 
 // Rutas públicas
 Route::get('/', function () {
@@ -61,6 +62,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/renovacion', [ProcesosController::class, 'renovacion'])->name('procesos.renovacion');
         Route::get('/transferencia', [ProcesosController::class, 'transferencia'])->name('procesos.transferencia');
         Route::get('/carga', [ProcesosController::class, 'carga'])->name('procesos.carga');
+
+        // Importación de trámites (nuevo controlador dedicado)
+        Route::get('/procesos/importar', [\App\Http\Controllers\ImportarTramitesController::class, 'showImportForm'])->name('procesos.importar');
+        Route::post('/procesos/importar-excel', [\App\Http\Controllers\ImportarTramitesController::class, 'importarExcel'])->name('procesos.importar.excel');
     });
 
     // Admin routes (solo rol 1)
@@ -72,4 +77,18 @@ Route::middleware('auth')->group(function () {
         Route::post('/usuarios/{id}', [UsuariosController::class, 'update'])->name('usuarios.update.post');
         Route::delete('/usuarios/{id}', [UsuariosController::class, 'destroy'])->name('usuarios.destroy');
     });
+
+    Route::get('/prueba', function () {
+        return 'Funciona!';
+    });
+});
+
+// Nueva ruta para la API
+Route::get('/api/autorizaciones', function () {
+    $codigo = request('codigo');
+    $tramite = Tramite::where('codigo', $codigo)->first();
+    if ($tramite) {
+        return response()->json(['success' => true, 'categoria' => $tramite->categoria]);
+    }
+    return response()->json(['success' => false]);
 });

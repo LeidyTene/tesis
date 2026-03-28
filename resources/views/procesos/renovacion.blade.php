@@ -1,3 +1,16 @@
+<?php
+// routes/api.php
+use App\Models\Tramite;
+
+Route::get('/autorizaciones/{id}', function($id) {
+    $tramite = Tramite::find($id);
+    if ($tramite) {
+        return response()->json(['success' => true, 'categoria' => $tramite->categoria]);
+    }
+    return response()->json(['success' => false]);
+});
+?>
+
 @extends('layouts.app')
 
 @section('content')
@@ -312,110 +325,113 @@
 @endif
 
 <!-- FORM CARD -->
-<div class="form-card-modern">
-        @csrf
-        <input type="hidden" name="tipo" value="Renovación">
-        
-        <!-- Requisitos para Renovación -->
-        <div class="form-section">
-            <h3 class="section-title">Requisitos para Renovación</h3>
-            <div class="checkbox-grid">
-                <label class="checkbox-label">
-                    <input type="checkbox" name="req[]" value="Tres solicitudes originales a computadora con: Nombre del titular, cuerpo hídrico, indicar si sigue usando el agua en mismas condiciones, y correo electrónico">
-                    <span>Tres solicitudes originales a computadora con: Nombre del titular, cuerpo hídrico, indicar si sigue usando el agua en mismas condiciones, y correo electrónico</span>
-                </label>
-                <label class="checkbox-label">
-                    <input type="checkbox" name="req[]" value="Para juntas: nombramiento y copia de personería jurídica">
-                    <span>Para juntas: nombramiento y copia de personería jurídica</span>
-                </label>
-                <label class="checkbox-label">
-                    <input type="checkbox" name="req[]" value="Para juntas de riego: padrón de consumidores y horario de riego con firmas">
-                    <span>Para juntas de riego: padrón de consumidores y horario de riego con firmas</span>
-                </label>
-                <label class="checkbox-label">
-                    <input type="checkbox" name="req[]" value="Copia de resolución de autorización de uso del agua a renovar">
-                    <span>Copia de resolución de autorización de uso del agua a renovar</span>
-                </label>
-                <label class="checkbox-label">
-                    <input type="checkbox" name="req[]" value="Comprobante de pago de tarifa de uso de agua (factura o depósito)">
-                    <span>Comprobante de pago de tarifa de uso de agua (factura o depósito)</span>
-                </label>
-                <label class="checkbox-label">
-                    <input type="checkbox" name="req[]" value="Cumplimiento de requisitos del Art. 108 de Recursos Hídricos">
-                    <span>Cumplimiento de requisitos del Art. 108 de Recursos Hídricos</span>
-                </label>
-            </div>
+<form method="POST" action="{{ route('tramites.store') }}" class="form-card-modern">
+    @csrf
+    <input type="hidden" name="tipo" value="Renovación">
+    
+    <!-- Requisitos para Renovación -->
+    <div class="form-section">
+        <h3 class="section-title">Requisitos para Renovación</h3>
+        <div class="checkbox-grid">
+            <label class="checkbox-label">
+                <input type="checkbox" name="req[]" value="Tres solicitudes originales a computadora con: Nombre del titular, cuerpo hídrico, indicar si sigue usando el agua en mismas condiciones, y correo electrónico">
+                <span>Tres solicitudes originales a computadora con: Nombre del titular, cuerpo hídrico, indicar si sigue usando el agua en mismas condiciones, y correo electrónico</span>
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="req[]" value="Para juntas: nombramiento y copia de personería jurídica">
+                <span>Para juntas: nombramiento y copia de personería jurídica</span>
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="req[]" value="Para juntas de riego: padrón de consumidores y horario de riego con firmas">
+                <span>Para juntas de riego: padrón de consumidores y horario de riego con firmas</span>
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="req[]" value="Copia de resolución de autorización de uso del agua a renovar">
+                <span>Copia de resolución de autorización de uso del agua a renovar</span>
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="req[]" value="Comprobante de pago de tarifa de uso de agua (factura o depósito)">
+                <span>Comprobante de pago de tarifa de uso de agua (factura o depósito)</span>
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="req[]" value="Cumplimiento de requisitos del Art. 108 de Recursos Hídricos">
+                <span>Cumplimiento de requisitos del Art. 108 de Recursos Hídricos</span>
+            </label>
         </div>
+    </div>
 
-        <!-- Información del Solicitante -->
-        <div class="form-section">
-            <h3 class="section-title">Información del Solicitante</h3>
-            <div class="form-row">
-                <div class="form-group" style="flex: 1;">
-                    <label>Nombre del Solicitante *</label>
-                    <div style="display: flex; gap: 10px; align-items: flex-end;">
-                        <input type="text" id="responsable" name="responsable" required style="flex: 1;" />
-                        <button type="button" class="btn-new" data-bs-toggle="modal" data-bs-target="#clienteModal" style="align-self: flex-end;">
-                        <i class="ri-add-circle-line"></i> Nuevo Cliente
-                    </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Información del Trámite -->
-        <div class="form-section">
-            <h3 class="section-title">Información del Trámite</h3>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>ID del Trámite</label>
-                    <input type="text" value="{{ $tramite_id }}" readonly class="readonly-input" />
-                </div>
-                <div class="form-group">
-                    <label>ID de Autorización Original</label>
-                    <input type="text" name="id_original" placeholder="Ingrese ID de autorización original" required />
-                </div>
-                <div class="form-group">
-                    <label>Fecha de Solicitud *</label>
-                    <input type="date" name="fecha" value="{{ date('Y-m-d') }}" required />
-                </div>
-                <div class="form-group">
-                    <label>Estado *</label>
-                    <select name="estado" required>
-                        <option value="Pendiente" selected>Pendiente</option>
-                        <option value="En proceso">En proceso</option>
-                        <option value="En revisión">En revisión</option>
-                        <option value="Finalizado">Finalizado</option>
-                    </select>
+    <!-- Información del Solicitante -->
+    <div class="form-section">
+        <h3 class="section-title">Información del Solicitante</h3>
+        <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+                <label>Nombre del Solicitante *</label>
+                <div style="display: flex; gap: 10px; align-items: flex-end;">
+                    <input type="text" id="responsable" name="responsable" required style="flex: 1;" />
+                    <button type="button" class="btn-new" data-bs-toggle="modal" data-bs-target="#clienteModal" style="align-self: flex-end;">
+                    <i class="ri-add-circle-line"></i> Nuevo Cliente
+                </button>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Observaciones -->
-        <div class="form-section">
-            <h3 class="section-title">Observaciones</h3>
+    <!-- Información del Trámite -->
+    <div class="form-section">
+        <h3 class="section-title">Información del Trámite</h3>
+        <div class="form-row">
             <div class="form-group">
-                <label>Observaciones (máximo 75 caracteres)</label>
-                <textarea name="observaciones" id="observaciones" maxlength="75" placeholder="Ingrese observaciones aquí..."></textarea>
-                <div class="char-counter">
-                    <span id="char-count">0</span>/75 caracteres
-                </div>
+                <label>ID del Trámite</label>
+                <input type="text" value="{{ $tramite_id }}" readonly class="readonly-input" />
+            </div>
+            <div class="form-group">
+                <label>ID de Autorización Original</label>
+                <input type="text" name="id_original" placeholder="Ingrese ID de autorización original" required />
+            </div>
+            <div class="form-group">
+                <label>Fecha de Solicitud *</label>
+                <input type="date" name="fecha" value="{{ date('Y-m-d') }}" required />
+            </div>
+            <div class="form-group">
+                <label>Estado *</label>
+                <select name="estado" required>
+                    <option value="Pendiente" selected>Pendiente</option>
+                    <option value="En proceso">En proceso</option>
+                    <option value="En revisión">En revisión</option>
+                    <option value="Finalizado">Finalizado</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Categoría</label>
+                <input type="text" name="categoria" id="categoria" placeholder="Categoría" readonly />
             </div>
         </div>
+    </div>
 
-        <input type="hidden" name="tipo" value="Renovación" />
-
-        <!-- Botones de Acción -->
-        <div class="form-actions">
-            <button type="button" class="btn-action btn-clear" onclick="if(confirm('¿Desea limpiar el formulario?')) { this.form.reset(); document.getElementById('char-count').textContent = '0'; }">
-                <i class="ri-refresh-line"></i> Limpiar
-            </button>
-            <button type="submit" class="btn-action btn-submit">
-                <i class="ri-save-line"></i> Guardar Renovación
-            </button>
+    <!-- Observaciones -->
+    <div class="form-section">
+        <h3 class="section-title">Observaciones</h3>
+        <div class="form-group">
+            <label>Observaciones (máximo 75 caracteres)</label>
+            <textarea name="observaciones" id="observaciones" maxlength="75" placeholder="Ingrese observaciones aquí..."></textarea>
+            <div class="char-counter">
+                <span id="char-count">0</span>/75 caracteres
+            </div>
         </div>
-    </form>
-</div>
+    </div>
+
+    <input type="hidden" name="tipo" value="Renovación" />
+
+    <!-- Botones de Acción -->
+    <div class="form-actions">
+        <button type="button" class="btn-action btn-clear" onclick="if(confirm('¿Desea limpiar el formulario?')) { this.form.reset(); document.getElementById('char-count').textContent = '0'; }">
+            <i class="ri-refresh-line"></i> Limpiar
+        </button>
+        <button type="submit" class="btn-action btn-submit">
+            <i class="ri-save-line"></i> Guardar Renovación
+        </button>
+    </div>
+</form>
 
 <!-- MODAL: REGISTRAR NUEVO CLIENTE -->
 <div class="modal fade" id="clienteModal" tabindex="-1" aria-labelledby="clienteModalLabel" aria-hidden="true">
@@ -537,6 +553,32 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+
+    // === AUTOCOMPLETAR CATEGORÍA POR ID DE AUTORIZACIÓN ORIGINAL ===
+    const idOriginalInput = document.querySelector('input[name="id_original"]');
+    const categoriaInput = document.getElementById('categoria');
+
+    if (idOriginalInput && categoriaInput) {
+        idOriginalInput.addEventListener('blur', function() {
+            const codigo = this.value.trim();
+            if (!codigo) return;
+
+            fetch(`/api/autorizaciones?codigo=${encodeURIComponent(codigo)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success && data.categoria) {
+                        categoriaInput.value = data.categoria;
+                    } else {
+                        categoriaInput.value = '';
+                        alert('No existe un trámite con ese código.');
+                    }
+                })
+                .catch(() => {
+                    categoriaInput.value = '';
+                    alert('Error al consultar el trámite.');
+                });
+        });
+    }
 });
 </script>
 @endsection

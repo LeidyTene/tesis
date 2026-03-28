@@ -41,7 +41,7 @@
       <button type="submit">Acceder</button>
     </form>
 
-    <a href="#" class="forgot">¿Olvidó su contraseña?</a>
+    
   </div>
 
   <!-- DERECHA -->

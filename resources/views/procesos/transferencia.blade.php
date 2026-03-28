@@ -388,7 +388,11 @@
             </div>
             <div class="form-group">
                 <label for="id_original">ID de Autorización Original *</label>
-                <input type="text" id="id_original" name="id_original" placeholder="Ingrese ID de autorización original" required>
+                <input type="text" name="id_original" id="id_original" placeholder="ID de Autorización Original" required>
+            </div>
+            <div class="form-group">
+                <label for="categoria">Categoría *</label>
+                <input type="text" name="categoria" id="categoria" placeholder="Categoría" readonly required>
             </div>
             <div class="form-group">
                 <label for="fecha">Fecha de Solicitud *</label>
@@ -552,6 +556,34 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+});
+
+// === CONSULTA DE CATEGORÍA POR ID ORIGINAL ===
+document.addEventListener('DOMContentLoaded', function() {
+    const idOriginalInput = document.getElementById('id_original');
+    const categoriaInput = document.getElementById('categoria');
+
+    if (idOriginalInput && categoriaInput) {
+        idOriginalInput.addEventListener('blur', function() {
+            const codigo = this.value.trim();
+            if (!codigo) return;
+
+            fetch(`/api/autorizaciones?codigo=${encodeURIComponent(codigo)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success && data.categoria) {
+                        categoriaInput.value = data.categoria;
+                    } else {
+                        categoriaInput.value = '';
+                        alert('No existe un trámite con ese código.');
+                    }
+                })
+                .catch(() => {
+                    categoriaInput.value = '';
+                    alert('Error al consultar el trámite.');
+                });
+        });
+    }
 });
 </script>
 @endsection

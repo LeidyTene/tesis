@@ -166,7 +166,7 @@
                 <p style="color: var(--text-muted); font-size: 0.95rem; margin: 8px 0 0 0;"><i class="ri-calendar-today-line me-2" style="color: var(--accent);"></i>{{ now()->format('l, d \\de F \\de Y') }}</p>
             </div>
             <div class="text-end">
-                <p style="color: var(--primary); font-size: 0.95rem; margin: 0;">  Bienvenido, <strong style="color: var(--accent);">{{ Auth::user()->name }}</strong></p>
+                <p style="color: var(--primary); font-size: 0.95rem; margin: 0;">  Bienvenido, <strong style="color: var(--accent);">{{ Auth::user()->nombre }}</strong></p>
             </div>
         </div>
     </div>

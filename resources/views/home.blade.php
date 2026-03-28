@@ -411,17 +411,17 @@
         </div>
     @endif
 
-    @unless(Auth::user() && Auth::user()->id_rol == 3)
+    @unless(Auth::user() && Auth::user()->rol == 3)
     <!-- ACCIONES RÁPIDAS -->
     <div class="mb-4">
         <h4 style="color: var(--primary); font-weight: 700; margin-bottom: 20px;">
-            <i class="ri-flashlight-line me-2" style="color: var(--accent);"></i>Acciones rápidas
+            <i class="fas fa-bolt me-2" style="color: var(--accent);"></i>Acciones rápidas
         </h4>
         <div class="row g-3">
             <div class="col-md-4 col-lg-2-5">
                 <a href="{{ route('procesos.nueva') }}" class="quick-card-modern">
-                    <div class="quick-icon-modern" style="background: linear-gradient(135deg, #1fb37a 0%, #0aa770 100%);">
-                        <i class="ri-file-add-line"></i>
+                    <div class="quick-icon-modern" style="background: linear-gradient(135deg, #176d4c 0%, #0aa770 100%);">
+                        <i class="fas fa-check-circle"></i>
                     </div>
                     <h5>Nueva Autorización</h5>
                     <p>Crear nueva solicitud</p>
@@ -431,7 +431,7 @@
             <div class="col-md-4 col-lg-2-5">
                 <a href="{{ route('procesos.renovacion') }}" class="quick-card-modern">
                     <div class="quick-icon-modern" style="background: linear-gradient(135deg, #0A5C42 0%, #1fb37a 100%);">
-                        <i class="ri-refresh-line"></i>
+                        <i class="fas fa-sync"></i>
                     </div>
                     <h5>Solicitar Renovación</h5>
                     <p>Renovar autorización</p>
@@ -441,43 +441,25 @@
             <div class="col-md-4 col-lg-2-5">
                 <a href="{{ route('procesos.transferencia') }}" class="quick-card-modern">
                     <div class="quick-icon-modern" style="background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);">
-                        <i class="ri-shuffle-line"></i>
+                        <i class="fas fa-exchange-alt"></i>
                     </div>
                     <h5>Transferencia</h5>
                     <p>Transferir autorización</p>
                 </a>
             </div>
 
-            <div class="col-md-4 col-lg-2-5">
-                <a href="{{ route('procesos.carga') }}" class="quick-card-modern">
-                    <div class="quick-icon-modern" style="background: linear-gradient(135deg, #edc731 0%, #d19111 100%);">
-                        <i class="ri-upload-cloud-2-line"></i>
-                    </div>
-                    <h5>Carga</h5>
-                    <p>Carga de procesos</p>
-                </a>
-            </div>
-
-            <div class="col-md-4 col-lg-2-5">
-                <a href="{{ route('procesos.busqueda') }}" class="quick-card-modern">
-                    <div class="quick-icon-modern" style="background: linear-gradient(135deg, #cf9a27 0%, #cc731b 100%);">
-                        <i class="ri-search-line"></i>
-                    </div>
-                    <h5>Búsqueda</h5>
-                    <p>Búsqueda de Procesos</p>
-                </a>
-            </div>
+            
         </div>
     </div>
     @endunless
 
-    @if(Auth::user() && Auth::user()->id_rol == 1)
+    @if(Auth::user() && Auth::user()->rol == 1)
     <!-- ADMIN TOOLS -->
     <div class="row g-3 mb-4">
         <div class="col-md-4 col-lg-2-5">
             <a href="{{ route('admin.usuarios') }}" class="quick-card-modern">
                 <div class="quick-icon-modern" style="background: linear-gradient(135deg, #6f42c1 0%, #8b5cf6 100%);">
-                    <i class="ri-team-line"></i>
+                    <i class="fas fa-users"></i>
                 </div>
                 <h5>Gestión de Usuarios</h5>
                 <p>Crear y administrar usuarios</p>
@@ -486,11 +468,20 @@
         <div class="col-md-4 col-lg-2-5">
             <a href="{{ route('procesos.reporte') }}" class="quick-card-modern">
                 <div class="quick-icon-modern" style="background: linear-gradient(135deg, #6f42c1 0%, #8b5cf6 100%);">
-                    <i class="ri-file-chart-line"></i>
+                    <i class="fas fa-file-alt"></i>
                 </div>
                 <h5>Reporte</h5>
                 <p>Reporte de Procesos</p>
             </a>
+        </div>
+        <div class="col-md-4 col-lg-2-5">
+                <a href="{{ route('procesos.busqueda') }}" class="quick-card-modern">
+                    <div class="quick-icon-modern" style="background: linear-gradient(135deg, #cf9a27 0%, #cc731b 100%);">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h5>Búsqueda</h5>
+                    <p>Búsqueda de Procesos</p>
+                </a>
         </div>
     </div>
     @endif
@@ -526,7 +517,7 @@
                                 <th>SOLICITANTE</th>
                                 <th>FECHA</th>
                                 <th>ESTADO</th>
-                                <th style="text-align: center; width: 50px;">ACCIONES</th>
+                                <th style="text-align: center; width: 50px;">REQUISITOS</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -570,7 +561,9 @@
                                     <td><span class="status-badge {{ $estado_class }}">{{ $estado_text }}</span></td>
                                     <td style="text-align: center;">
                                         <button onclick="abrirRequisitos({{ $tramite->id_tramite }})" class="btn btn-sm" title="Ver requisitos" style="border-radius: 6px; padding: 6px 10px; border: none; background: var(--accent); color: white; font-weight: 600; cursor: pointer;">
-                                            <i class="ri-file-list-line"></i>
+                                            <i class="fas fa-plus-circle"></i>
+
+
                                         </button>
                                     </td>
                                 </tr>
@@ -643,7 +636,7 @@
                         </div>
                         <div class="footer">
                             <button onclick="abrirRequisitos({{ $tramite->id_tramite }})" class="btn btn-sm" title="Ver requisitos" style="width: 100%; border-radius: 6px; padding: 8px 12px; border: none; background: var(--accent); color: white; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;">
-                                <i class="ri-file-list-line"></i> Requisitos
+                                <i class="fas fa-plus-circle"></i>
                             </button>
                         </div>
                     </div>
